@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Exam System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="bg-animation"></div>
+
+<div class="login-container">
+    <h2>Welcome Back 👋</h2>
+
+    <select id="role">
+        <option value="admin">Admin</option>
+        <option value="lecturer">Lecturer</option>
+        <option value="student">Student</option>
+    </select>
+
+    <input type="text" id="username" placeholder="Enter ID">
+    <input type="password" id="password" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+
+    <p id="error"></p>
+</div>
+
+<div id="admin-dashboard" class="dashboard hidden">
+    <div class="dashboard-header">
+        <h1>👑 Admin Control Panel</h1>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>150</h3>
+            <p>Total Students</p>
+        </div>
+        <div class="stat-card">
+            <h3>25</h3>
+            <p>Total Lecturers</p>
+        </div>
+        <div class="stat-card">
+            <h3>40</h3>
+            <p>Total Exams</p>
+        </div>
+        <div class="stat-card">
+            <h3>78%</h3>
+            <p>Pass Rate</p>
+        </div>
+    </div>
+    
+    <div class="dashboard-actions">
+        <button class="action-btn primary">➕ Create New Exam</button>
+        <button class="action-btn">👥 Manage Users</button>
+        <button class="action-btn">📋 View Active Exams</button>
+        <button class="action-btn">📈 View Analytics</button>
+    </div>
+</div>
+
+<div id="lecturer-dashboard" class="dashboard hidden">
+    <div class="dashboard-header">
+        <h1 id="lecturer-welcome">🎓 Lecturer Dashboard</h1>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>3</h3>
+            <p>My Classes</p>
+        </div>
+        <div class="stat-card">
+            <h3>8</h3>
+            <p>Created Exams</p>
+        </div>
+        <div class="stat-card">
+            <h3>45</h3>
+            <p>Assigned Students</p>
+        </div>
+        <div class="stat-card">
+            <h3>76%</h3>
+            <p>Class Avg</p>
+        </div>
+    </div>
+    
+    <div class="exam-list">
+        <h3>📝 Recent Exams Created</h3>
+        <div class="exam-item">
+            <span>DBMS Quiz 1</span>
+            <span class="exam-date">Active</span>
+        </div>
+        <div class="exam-item">
+            <span>OS Midterm</span>
+            <span class="exam-date">Completed</span>
+        </div>
+    </div>
+    
+    <div class="dashboard-actions">
+        <button class="action-btn primary">➕ Create Exam</button>
+        <button class="action-btn">📊 View Results</button>
+        <button class="action-btn">📧 Notifications</button>
+    </div>
+</div>
+
+<div id="student-dashboard" class="dashboard hidden">
+    <div class="dashboard-header">
+        <h1 id="student-welcome">📚 Student Dashboard</h1>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>2</h3>
+            <p>Upcoming Exams</p>
+        </div>
+        <div class="stat-card">
+            <h3>#12</h3>
+            <p>Leaderboard</p>
+        </div>
+        <div class="stat-card">
+            <h3>82%</h3>
+            <p>Avg Score</p>
+        </div>
+        <div class="stat-card">
+            <h3>5</h3>
+            <p>Completed</p>
+        </div>
+    </div>
+    
+    <div class="exam-list">
+        <h3>📅 Upcoming Exams</h3>
+        <div class="exam-item">
+            <span>DBMS - Tomorrow 10AM</span>
+            <button class="action-btn small">Take Exam</button>
+        </div>
+    </div>
+    
+    <div class="recent-results">
+        <h3>📈 Recent Results</h3>
+        <div class="result-item">
+            <span>OS Quiz: <strong>91%</strong></span>
+        </div>
+        <div class="result-item">
+            <span>DBMS: <strong>78%</strong></span>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
