@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowSync Task Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root{--bg:#f6efe7;--card:rgba(255,255,255,.82);--text:#183038;--muted:#617078;--line:rgba(24,48,56,.1);--teal:#0f766e;--teal2:#0a4f4a;--amber:#c77618;--blue:#2563eb;--green:#15803d;--red:#dc2626;--violet:#7c3aed;--shadow:0 24px 50px rgba(0,0,0,.08)}
+    *{box-sizing:border-box}body{margin:0;font-family:"Outfit",sans-serif;color:var(--text);background:radial-gradient(circle at top left,rgba(15,118,110,.15),transparent 25%),radial-gradient(circle at bottom right,rgba(199,118,24,.16),transparent 25%),linear-gradient(135deg,#f9f4ee,#efe6da);min-height:100vh}button,input,select,textarea{font:inherit}.hidden{display:none!important}
+    .pill,.tag{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:6px 11px;font-size:.8rem;font-weight:700}.s-pending{background:rgba(124,58,237,.12);color:var(--violet)}.s-in-progress{background:rgba(199,118,24,.14);color:var(--amber)}.s-completed{background:rgba(21,128,61,.13);color:var(--green)}.s-overdue{background:rgba(220,38,38,.11);color:var(--red)}.p-low{background:rgba(37,99,235,.12);color:var(--blue)}.p-medium{background:rgba(199,118,24,.14);color:var(--amber)}.p-high{background:rgba(220,38,38,.11);color:var(--red)}
+    .login{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:22px;padding:24px}.hero,.auth,.panel,.topbar,.card,.modal-card,.side{background:var(--card);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.7);box-shadow:var(--shadow);border-radius:28px}.hero{position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(15,118,110,.9),rgba(10,79,74,.86)),url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;color:#f2fffc;padding:34px;display:flex;flex-direction:column;justify-content:space-between}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:42px 42px;opacity:.35}.hero:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;top:-120px;right:-80px;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);animation:floatGlow 8s ease-in-out infinite}.brand,.hero-copy,.hero-grid,.visual-strip{position:relative;z-index:1}.brand{display:flex;gap:14px;align-items:center}.mark{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#fff7d7,#fff);color:var(--teal2);font-weight:800}.hero h1{font-size:clamp(2.4rem,5vw,4.6rem);line-height:.95;letter-spacing:-.05em;margin:18px 0 12px}.hero p,.auth p,.muted{color:rgba(255,255,255,.78);line-height:1.6}.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mini{padding:18px;border-radius:22px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16)}.mini strong{display:block;font-size:1.8rem;margin-bottom:8px}
+    .visual-strip{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:18px}.photo-card,.float-stack{border-radius:22px;overflow:hidden;min-height:170px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}.photo-card{position:relative}.photo-card img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05)}.photo-card span{position:absolute;left:14px;bottom:14px;padding:8px 12px;border-radius:999px;background:rgba(24,48,56,.58);font-size:.86rem;font-weight:700}.float-stack{display:grid;gap:12px;padding:14px;background:rgba(255,255,255,.08)}.float-card{padding:14px;border-radius:18px;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);animation:floatCard 6s ease-in-out infinite}.float-card:nth-child(2){animation-delay:-2s}.float-card:nth-child(3){animation-delay:-4s}.float-card strong{display:block;margin-bottom:6px}.float-card small{color:rgba(255,255,255,.8)}@keyframes floatCard{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes floatGlow{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(20px) scale(1.08)}}
+    .auth{padding:34px;display:flex;align-items:center}.auth-box{width:100%;max-width:460px;margin:auto}.auth h2{margin:0;font-size:2rem;letter-spacing:-.03em}.auth p{color:var(--muted);margin:10px 0 0}.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#f0e7dc;padding:8px;border-radius:18px;margin:24px 0 18px}.roles button,.nav button,.chip,.tiny,.icon{border:none;cursor:pointer;transition:.2s}.roles button{padding:13px 10px;border-radius:14px;background:transparent;color:var(--muted);font-weight:700}.roles button.active{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff}.grid,.tool{display:grid;gap:14px}.field label{display:block;font-size:.92rem;font-weight:700;margin-bottom:8px}.field input,.field select,.field textarea{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.92);color:var(--text);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(15,118,110,.45);box-shadow:0 0 0 4px rgba(15,118,110,.1)}.actions{display:flex;gap:12px;margin-top:22px}.btn{border:none;border-radius:16px;padding:14px 18px;font-weight:700;cursor:pointer}.btn.primary{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;box-shadow:0 16px 26px rgba(15,118,110,.22)}.btn.soft,.chip,.tiny,.icon{background:#efe5da;color:var(--text)}.msg{margin-top:14px;padding:13px 15px;border-radius:15px;font-size:.95rem}.note{background:rgba(199,118,24,.08);color:#915710}.error{background:rgba(220,38,38,.08);color:#b42318}.ok{background:rgba(21,128,61,.09);color:#166534}
+    .app{display:grid;grid-template-columns:280px 1fr;gap:18px;padding:18px}.side{padding:22px;background:rgba(24,48,56,.92);color:#eefcf8;position:sticky;top:18px;height:calc(100vh - 36px);display:flex;flex-direction:column}.side .mark{background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.05));color:#fff}.user{display:flex;gap:12px;align-items:center;padding:14px;border-radius:18px;background:rgba(255,255,255,.06);margin:22px 0}.avatar{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#14b8a6,#f59e0b);font-weight:800;color:#fff}.side small{color:rgba(238,252,248,.62)}.nav{display:grid;gap:10px}.nav button{padding:14px 15px;border-radius:15px;background:rgba(255,255,255,.04);color:#eefcf8;text-align:left;display:flex;justify-content:space-between}.nav button.active{background:linear-gradient(135deg,#d97706,#b45309)}.promo{margin-top:auto;padding:18px;border-radius:22px;background:linear-gradient(135deg,rgba(15,118,110,.3),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.08)}
+    .main{display:grid;gap:18px}.topbar{padding:20px 22px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.topbar h2{margin:0;font-size:2rem;letter-spacing:-.03em}.topbar p{margin:6px 0 0;color:var(--muted)}.top-actions{display:flex;gap:10px;flex-wrap:wrap}.chip{padding:12px 15px;border-radius:14px;font-weight:700}
+    .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.card{padding:20px 18px}.card strong{display:block;font-size:2rem;margin:10px 0 8px;letter-spacing:-.04em}.card span{color:var(--muted);line-height:1.5}
+    .layout{display:grid;grid-template-columns:1.5fr .95fr;gap:18px}.panel{padding:20px}.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}.head h3{margin:0;font-size:1.2rem}.head p{margin:6px 0 0;color:var(--muted)}
+    .tool{grid-template-columns:1.2fr repeat(4,.8fr);margin-bottom:14px}.table{overflow:auto;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.72)}table{width:100%;border-collapse:collapse;min-width:860px}th,td{text-align:left;padding:15px;border-bottom:1px solid rgba(24,48,56,.08);vertical-align:top}th{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}td strong{display:block;margin-bottom:6px}td small{color:var(--muted);line-height:1.45}.row{display:flex;gap:8px;flex-wrap:wrap}.tiny{padding:9px 11px;border-radius:12px;font-weight:700}.tiny.accent{background:rgba(15,118,110,.12);color:var(--teal)}.tiny.danger{background:rgba(220,38,38,.1);color:var(--red)}
+    .stack2,.split,.report{display:grid;gap:18px}.stack2{grid-template-columns:repeat(2,1fr)}.chart{display:flex;align-items:flex-end;gap:12px;min-height:220px;margin-top:16px}.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}.bar i{display:block;width:100%;border-radius:18px 18px 8px 8px;background:linear-gradient(180deg,#14b8a6,#0f766e)}.donut-wrap{display:grid;place-items:center;gap:16px;margin-top:10px}.donut{width:170px;height:170px;border-radius:50%;background:conic-gradient(var(--teal) 0 46%,#14b8a6 46% 72%,#f59e0b 72% 89%,#dc2626 89% 100%);display:grid;place-items:center;position:relative}.donut:after{content:"";width:112px;height:112px;border-radius:50%;background:#fffdf9}.center{position:absolute;text-align:center;z-index:1}.center strong{display:block;font-size:1.9rem}.list,.kanban,.team{display:grid;gap:12px}.item{padding:15px;border-radius:18px;background:rgba(255,255,255,.76);border:1px solid var(--line)}.item strong{display:block;margin-bottom:7px}.item small{color:var(--muted);line-height:1.5}.item footer{margin-top:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    .team-row,.report-row{display:grid;align-items:center;gap:12px;padding:14px 15px;border-radius:18px;background:rgba(255,255,255,.76);border:1px solid var(--line)}.team-row{grid-template-columns:auto 1fr auto}.progress{width:110px;height:10px;background:#ece4db;border-radius:999px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#14b8a6,#0f766e)}.kanban{grid-template-columns:repeat(4,1fr)}.col{padding:16px;border-radius:22px;background:rgba(255,255,255,.72);border:1px solid var(--line)}.col h4{margin:0}.report{grid-template-columns:1.1fr .9fr}.report-row{grid-template-columns:1.2fr .6fr .7fr .9fr}
+    .fab{position:fixed;right:26px;bottom:26px;width:60px;height:60px;border:none;border-radius:20px;background:linear-gradient(135deg,#d97706,#b45309);color:#fff;font-size:1.8rem;box-shadow:0 18px 28px rgba(180,83,9,.28);cursor:pointer}.modal{position:fixed;inset:0;background:rgba(14,23,27,.46);display:grid;place-items:center;padding:18px}.modal-card{width:min(720px,100%);padding:22px}.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}.modal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.full{grid-column:1/-1}.icon{width:42px;height:42px;border-radius:14px}
+    @media(max-width:1280px){.stats,.kanban{grid-template-columns:repeat(2,1fr)}.layout,.report,.split{grid-template-columns:1fr}}
+    @media(max-width:1060px){.login,.app{grid-template-columns:1fr}.side{position:static;height:auto}.tool,.stack2,.modal-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:760px){.login,.app{padding:14px}.hero-grid,.roles,.stats,.tool,.stack2,.kanban,.modal-grid{grid-template-columns:1fr}.actions,.top-actions{flex-direction:column;align-items:stretch}.team-row,.report-row{grid-template-columns:1fr}.fab{right:16px;bottom:16px}}
+  </style>
+</head>
+<body>
+  <section class="login" id="loginView">
+    <div class="hero">
+      <div class="brand"><div class="mark">FS</div><div><strong>FlowSync Workspace</strong><br /><small>Employee task operations</small></div></div>
+      <div class="hero-copy">
+        <h1>Manage teams, tasks, and deadlines from one polished workspace.</h1>
+        <p>Built for admins, managers, and employees with dashboards, task tracking, comments, notifications, reports, and a Kanban view.</p>
+      </div>
+      <div class="hero-grid">
+        <div class="mini"><strong>182</strong><span>Tracked tasks across teams</span></div>
+        <div class="mini"><strong>91%</strong><span>Weekly completion rate</span></div>
+        <div class="mini"><strong>24</strong><span>Active collaborators</span></div>
+      </div>
+      <div class="visual-strip">
+        <div class="photo-card">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Company team collaboration" />
+          <span>Company collaboration view</span>
+        </div>
+        <div class="float-stack">
+          <div class="float-card"><strong>Shared Password</strong><small>All demo users now sign in with `nava123`.</small></div>
+          <div class="float-card"><strong>Role Groups</strong><small>Named admin, manager, and employee profiles are built into the login flow.</small></div>
+          <div class="float-card"><strong>Animated Login</strong><small>Glassmorphism panels, floating cards, and a company-photo backdrop.</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="auth">
+      <div class="auth-box">
+        <h2>Welcome back</h2>
+        <p>Select a role and sign in with the demo credentials to explore the full frontend.</p>
+        <div class="roles" id="roles">
+          <button type="button" class="active" data-role="admin">Admin</button>
+          <button type="button" data-role="manager">Manager</button>
+          <button type="button" data-role="employee">Employee</button>
+        </div>
+        <form id="loginForm" novalidate>
+          <div class="grid">
+            <div class="field"><label for="email">Work Email</label><input id="email" type="email" placeholder="alex@flowsync.io" /></div>
+            <div class="field"><label for="password">Password</label><input id="password" type="password" placeholder="Enter password" /></div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" type="submit">Open Dashboard</button>
+            <button class="btn soft" type="button" id="fillDemo">Use Demo</button>
+          </div>
+          <div class="msg note" id="demoMsg"></div>
+          <div class="msg error hidden" id="loginErr"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="app hidden" id="appView">
+    <aside class="side">
+      <div class="brand"><div class="mark">FS</div><div><strong>FlowSync</strong><br /><small>Task management system</small></div></div>
+      <div class="user"><div class="avatar" id="avatar">NA</div><div><strong id="userName">Navaneeth</strong><br /><small id="userRole">Admin</small></div></div>
+      <div class="nav">
+        <button class="active" data-section="dashboard">Dashboard <span>01</span></button>
+        <button data-section="tasks">Tasks <span>02</span></button>
+        <button data-section="kanban">Kanban <span>03</span></button>
+        <button data-section="reports">Reports <span>04</span></button>
+        <button data-section="activity">Activity <span>05</span></button>
+      </div>
+      <div class="promo">
+        <strong>Quick action</strong>
+        <p class="muted">Create, edit, assign, and validate tasks with the built-in modal form.</p>
+        <button class="btn primary" type="button" id="createFromSide">Create Task</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><h2 id="title">Operations Dashboard</h2><p id="subtitle">Track projects, workload, and employee momentum in one place.</p></div>
+        <div class="top-actions">
+          <button class="chip" type="button" id="switchRole">Switch Demo Role</button>
+          <button class="chip" type="button" id="showActivity">Notifications</button>
+          <button class="chip" type="button" id="logoutBtn">Logout</button>
+          <button class="btn primary" type="button" id="createFromTop">New Task</button>
+        </div>
+      </header>
+
+      <section class="stats" id="stats"></section>
+
+      <section class="layout page" data-page="dashboard">
+        <article class="panel">
+          <div class="head"><div><h3>Task Management</h3><p>Search, filter, sort, and manage work across projects and employees.</p></div></div>
+          <div class="tool">
+            <div class="field"><label for="search">Search</label><input id="search" type="text" placeholder="Task, project, or employee" /></div>
+            <div class="field"><label for="statusFilter">Status</label><select id="statusFilter"><option value="all">All statuses</option></select></div>
+            <div class="field"><label for="priorityFilter">Priority</label><select id="priorityFilter"><option value="all">All priorities</option></select></div>
+            <div class="field"><label for="assigneeFilter">Employee</label><select id="assigneeFilter"><option value="all">All employees</option></select></div>
+            <div class="field"><label for="sortBy">Sort By</label><select id="sortBy"><option value="deadline">Deadline</option><option value="priority">Priority</option><option value="progress">Progress</option><option value="title">Title</option></select></div>
+          </div>
+          <div class="table"><table><thead><tr><th>Task</th><th>Owner</th><th>Status</th><th>Priority</th><th>Deadline</th><th>Progress</th><th>Actions</th></tr></thead><tbody id="taskBody"></tbody></table></div>
+          <div class="msg note hidden" id="emptyTasks">No tasks matched the current filters.</div>
+        </article>
+        <div class="stack2">
+          <article class="card"><div class="head"><div><h3>Productivity Trend</h3><p>Completion volume over seven days.</p></div></div><div class="chart" id="chart"></div></article>
+          <article class="card"><div class="head"><div><h3>Status Distribution</h3><p>Live task mix and completion rate.</p></div></div><div class="donut-wrap"><div class="donut"><div class="center"><strong id="rate">0%</strong><span>Completion</span></div></div><div class="list" id="legend"></div></div></article>
+          <article class="card"><div class="head"><div><h3>Notifications</h3><p>Deadline reminders and alerts.</p></div></div><div class="list" id="notices"></div></article>
+          <article class="card"><div class="head"><div><h3>Calendar View</h3><p>Upcoming milestones and reviews.</p></div></div><div class="list" id="calendar"></div></article>
+        </div>
+      </section>
+
+      <section class="panel page hidden" data-page="tasks">
+        <div class="head"><div><h3>Employee Panel</h3><p>Workload, task progress, and comment timeline for managers and employees.</p></div></div>
+        <div class="split">
+          <div class="team" id="team"></div>
+          <div class="list" id="timeline"></div>
+        </div>
+      </section>
+
+      <section class="panel page hidden" data-page="kanban">
+        <div class="head"><div><h3>Kanban Board</h3><p>Visual tracking from pending to completed delivery.</p></div></div>
+        <div class="kanban" id="kanban"></div>
+      </section>
+
+      <section class="panel page hidden" data-page="reports">
+        <div class="head"><div><h3>Reports Section</h3><p>Productivity and completion summaries by employee.</p></div></div>
+        <div class="report">
+          <div class="list" id="reportTable"></div>
+          <div class="list" id="health"></div>
+        </div>
+      </section>
+
+      <section class="panel page hidden" data-page="activity">
+        <div class="head"><div><h3>Activity Center</h3><p>Comments, uploads, status changes, and reminder alerts.</p></div></div>
+        <div class="split">
+          <div class="list" id="feed"></div>
+          <div class="list" id="reminders"></div>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <button class="fab hidden" id="fab" type="button">+</button>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div><h3 id="modalTitle">Create Task</h3><p class="muted">Assign work, set deadline, add a note, and validate the form.</p></div>
+        <button class="icon" type="button" id="closeModal">x</button>
+      </div>
+      <form id="taskForm" novalidate>
+        <div class="modal-grid">
+          <div class="field full"><label for="taskTitle">Task Title</label><input id="taskTitle" type="text" placeholder="Prepare Q2 onboarding checklist" /></div>
+          <div class="field"><label for="taskProject">Project</label><input id="taskProject" type="text" placeholder="People Ops Refresh" /></div>
+          <div class="field"><label for="taskAssignee">Assign To</label><select id="taskAssignee"></select></div>
+          <div class="field"><label for="taskStatus">Status</label><select id="taskStatus"><option>Pending</option><option>In Progress</option><option>Completed</option><option>Overdue</option></select></div>
+          <div class="field"><label for="taskPriority">Priority</label><select id="taskPriority"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+          <div class="field"><label for="taskDeadline">Deadline</label><input id="taskDeadline" type="date" /></div>
+          <div class="field"><label for="taskProgress">Progress %</label><input id="taskProgress" type="number" min="0" max="100" placeholder="65" /></div>
+          <div class="field full"><label for="taskDescription">Description</label><textarea id="taskDescription" rows="4" placeholder="Add deliverables, blockers, and notes."></textarea></div>
+          <div class="field"><label for="taskAttachment">Attachment Name</label><input id="taskAttachment" type="text" placeholder="brief.pdf" /></div>
+          <div class="field"><label for="taskComment">Initial Comment</label><input id="taskComment" type="text" placeholder="Waiting for manager approval" /></div>
+        </div>
+        <div class="msg error hidden" id="taskErr"></div>
+        <div class="msg ok hidden" id="taskOk"></div>
+        <div class="actions">
+          <button class="btn soft" type="button" id="cancelModal">Cancel</button>
+          <button class="btn primary" type="submit">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script>
+    const users={
+      admin:{role:"Admin",title:"Operations Dashboard",subtitle:"Track projects, workload, and employee momentum in one place.",profiles:[{name:"Navaneeth",initials:"NA",email:"navaneeth@flowsync.io"}]},
+      manager:{role:"Manager",title:"Team Delivery Board",subtitle:"Assign tasks, monitor execution, and coach the team through every sprint.",profiles:[{name:"Bopanna",initials:"BO",email:"bopanna@flowsync.io"},{name:"Yashwin",initials:"YA",email:"yashwin@flowsync.io"},{name:"Sanjeeth",initials:"SA",email:"sanjeeth@flowsync.io"},{name:"Arjun",initials:"AR",email:"arjun@flowsync.io"},{name:"Chethan",initials:"CH",email:"chethan@flowsync.io"},{name:"Jeevan",initials:"JE",email:"jeevan@flowsync.io"},{name:"Sagar",initials:"SG",email:"sagar@flowsync.io"}]},
+      employee:{role:"Employee",title:"My Task Workspace",subtitle:"Review assignments, update status, add comments, and close work smoothly.",profiles:[{name:"Shravan",initials:"SH",email:"shravan@flowsync.io"},{name:"Shanith",initials:"SN",email:"shanith@flowsync.io"},{name:"Sharath",initials:"SR",email:"sharath@flowsync.io"},{name:"Raksith",initials:"RK",email:"raksith@flowsync.io"},{name:"Rithesh",initials:"RT",email:"rithesh@flowsync.io"},{name:"Surya",initials:"SY",email:"surya@flowsync.io"},{name:"Shankar",initials:"SK",email:"shankar@flowsync.io"}]}
+    };
+    const sharedPassword="nava123";
+    const employees=[{name:"Shravan",team:"Engineering",role:"Frontend Developer",score:91,quality:"Excellent"},{name:"Shanith",team:"Product Design",role:"UI Designer",score:86,quality:"Strong"},{name:"Sharath",team:"Support",role:"Operations Specialist",score:79,quality:"Stable"},{name:"Raksith",team:"Marketing",role:"Campaign Analyst",score:88,quality:"Excellent"},{name:"Rithesh",team:"Engineering",role:"QA Engineer",score:82,quality:"Strong"},{name:"Surya",team:"HR",role:"People Coordinator",score:75,quality:"Improving"},{name:"Shankar",team:"Product Design",role:"UX Researcher",score:84,quality:"Strong"}];
+    const tasks=[{id:1,title:"Finalize onboarding knowledge base",project:"People Ops Refresh",assignee:"Surya",team:"HR",status:"Pending",priority:"Medium",deadline:"2026-03-30",progress:35,description:"Collect final handbook edits, upload policy attachments, and publish the searchable resource center.",attachment:"knowledge-base-v2.pdf",comment:"Awaiting legal confirmation from Navaneeth."},{id:2,title:"Implement dashboard filter interactions",project:"Client Portal 3.0",assignee:"Shravan",team:"Engineering",status:"In Progress",priority:"High",deadline:"2026-03-28",progress:72,description:"Complete search, priority, and assignee filters with responsive behavior.",attachment:"filter-spec.fig",comment:"Bopanna requested a final mobile pass."},{id:3,title:"Review support escalation playbook",project:"Ops Excellence",assignee:"Sharath",team:"Support",status:"Completed",priority:"Low",deadline:"2026-03-25",progress:100,description:"Audit outdated escalation paths and share the latest SOP.",attachment:"support-playbook.docx",comment:"Sanjeeth approved the final version."},{id:4,title:"Prepare launch creative approvals",project:"Spring Campaign",assignee:"Raksith",team:"Marketing",status:"Overdue",priority:"High",deadline:"2026-03-26",progress:54,description:"Close approvals for motion assets, landing page copy, and paid social variants.",attachment:"launch-assets.zip",comment:"Waiting for Arjun and Sagar sign-off."},{id:5,title:"Deliver mobile nav UX refinements",project:"Client Portal 3.0",assignee:"Shanith",team:"Product Design",status:"In Progress",priority:"Medium",deadline:"2026-03-31",progress:68,description:"Adjust hierarchy, spacing, and tap targets for mobile navigation.",attachment:"mobile-nav-v4.fig",comment:"Chethan asked for a stronger visual hierarchy."},{id:6,title:"Create manager KPI reporting layout",project:"Leadership Insights",assignee:"Shankar",team:"Product Design",status:"Pending",priority:"Low",deadline:"2026-04-02",progress:18,description:"Draft reporting view for productivity, completion, and SLA adherence.",attachment:"kpi-wireframe.pdf",comment:"Need Yashwin's analytics input."},{id:7,title:"Run release regression checklist",project:"Quality Shield",assignee:"Rithesh",team:"Engineering",status:"In Progress",priority:"Medium",deadline:"2026-03-29",progress:61,description:"Validate the latest release against core flows, filters, and role-based dashboard views.",attachment:"qa-checklist.xlsx",comment:"Jeevan requested blocker notes before evening review."}];
+    const notes=[{title:"Deadline reminder",detail:"Shravan's dashboard filter task is due on March 28.",type:"in-progress"},{title:"New task assigned",detail:"Shankar received the KPI reporting layout assignment.",type:"pending"},{title:"Status update alert",detail:"Sharath marked the playbook review as completed.",type:"completed"},{title:"Overdue flag",detail:"Raksith's launch approvals need immediate action.",type:"overdue"}];
+    const activity=[{text:"Shanith uploaded mobile-nav-v4.fig",time:"15 minutes ago"},{text:"Bopanna commented on dashboard filter interactions",time:"42 minutes ago"},{text:"Raksith requested review for launch-assets.zip",time:"1 hour ago"},{text:"Surya updated onboarding knowledge base",time:"Today, 09:15 AM"},{text:"Navaneeth created quarterly reporting audit",time:"Yesterday"}];
+    const calendar=[{title:"Design review",date:"March 28, 2026",owner:"Shanith"},{title:"Sprint planning",date:"March 29, 2026",owner:"Bopanna"},{title:"Campaign sign-off",date:"March 30, 2026",owner:"Raksith"},{title:"HR policy publish",date:"March 30, 2026",owner:"Surya"}];
+    const health=["78% of current tasks are still on schedule with 6 requiring intervention.","Average comment response dropped to 1.8 hours across the sprint.","17 files were shared this week for smoother reviews.","All teams have active reviewer coverage."],bars=[44,58,61,49,72,38,52];
+    const state={selected:"admin",current:null,currentProfile:null,page:"dashboard",editing:null};
+    const $=id=>document.getElementById(id),fmt=d=>new Date(d+"T00:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}),slug=s=>s.toLowerCase().replace(/\s+/g,"-");
+    const visibleTasks=()=>state.current==="employee"&&state.currentProfile?tasks.filter(t=>t.assignee===state.currentProfile.name):state.current==="manager"?tasks.filter(t=>["Engineering","Product Design","Marketing"].includes(t.team)):tasks;
+    const summary=list=>({total:list.length,pending:list.filter(t=>t.status==="Pending").length,progress:list.filter(t=>t.status==="In Progress").length,done:list.filter(t=>t.status==="Completed").length,overdue:list.filter(t=>t.status==="Overdue").length});
+    function renderLoginHint(){const role=users[state.selected],first=role.profiles[0],names=role.profiles.map(p=>p.name).join(", ");$("demoMsg").innerHTML="<strong>"+role.role+" users:</strong> "+names+"<br /><strong>Login:</strong> "+first.email+" / "+sharedPassword;$("email").value=first.email;$("password").value=sharedPassword}
+    function renderStats(){const s=summary(visibleTasks());const data=[["Total Tasks",s.total,"All tracked assignments."],["Pending",s.pending,"Waiting to begin or approve."],["In Progress",s.progress,"Moving through execution."],["Completed",s.done,"Finished work items."],["Overdue",s.overdue,"Need intervention."]];$("stats").innerHTML=data.map((x,i)=>`<article class="card"><span class="tag ${["p-low","s-pending","s-in-progress","s-completed","s-overdue"][i]}">${x[0]}</span><strong>${x[1]}</strong><span>${x[2]}</span></article>`).join("");$("rate").textContent=(s.total?Math.round(s.done/s.total*100):0)+"%"}
+    function fillFilters(){const list=visibleTasks(),set=(el,vals,label)=>{const old=el.value||"all";el.innerHTML=vals.map(v=>`<option value="${v}">${v==="all"?label:v}</option>`).join("");el.value=vals.includes(old)?old:"all"};set($("statusFilter"),["all",...new Set(list.map(t=>t.status))],"All statuses");set($("priorityFilter"),["all",...new Set(list.map(t=>t.priority))],"All priorities");set($("assigneeFilter"),["all",...new Set(list.map(t=>t.assignee))],"All employees");$("taskAssignee").innerHTML=employees.map(e=>`<option>${e.name}</option>`).join("")}
+    function filteredTasks(){const q=$("search").value.trim().toLowerCase(),s=$("statusFilter").value,p=$("priorityFilter").value,a=$("assigneeFilter").value,sort=$("sortBy").value,w={High:3,Medium:2,Low:1};return visibleTasks().filter(t=>([t.title,t.project,t.assignee,t.team].join(" ").toLowerCase().includes(q))&&(s==="all"||t.status===s)&&(p==="all"||t.priority===p)&&(a==="all"||t.assignee===a)).sort((x,y)=>sort==="priority"?w[y.priority]-w[x.priority]:sort==="progress"?y.progress-x.progress:sort==="title"?x.title.localeCompare(y.title):new Date(x.deadline)-new Date(y.deadline))}
+    function renderTable(){const list=filteredTasks();$("taskBody").innerHTML=list.map(t=>`<tr><td><strong>${t.title}</strong><small>${t.project}<br />${t.description}</small></td><td><strong>${t.assignee}</strong><small>${t.team}</small></td><td><span class="pill s-${slug(t.status)}">${t.status}</span></td><td><span class="pill p-${t.priority.toLowerCase()}">${t.priority}</span></td><td><strong>${fmt(t.deadline)}</strong><small>${t.attachment}</small></td><td><strong>${t.progress}%</strong><small>${t.comment}</small></td><td><div class="row"><button class="tiny accent" data-act="edit" data-id="${t.id}">Edit</button><button class="tiny" data-act="advance" data-id="${t.id}">Advance</button><button class="tiny danger" data-act="delete" data-id="${t.id}">Delete</button></div></td></tr>`).join("");$("emptyTasks").classList.toggle("hidden",!!list.length)}
+    function renderSide(){const role=users[state.current],profile=state.currentProfile||role.profiles[0];$("avatar").textContent=profile.initials;$("userName").textContent=profile.name;$("userRole").textContent=role.role;$("title").textContent=role.title;$("subtitle").textContent=role.subtitle}
+    function renderMini(){const s=summary(visibleTasks());$("chart").innerHTML=bars.map((v,i)=>`<div class="bar"><i style="height:${v*2.4}px"></i><strong>${v}</strong><small>${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"][i]}</small></div>`).join("");$("legend").innerHTML=[["Completed",s.done,"var(--teal)"],["In Progress",s.progress,"#14b8a6"],["Pending",s.pending,"#f59e0b"],["Overdue",s.overdue,"#dc2626"]].map(x=>`<div class="item"><strong><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${x[2]};margin-right:8px"></span>${x[0]}</strong><small>${x[1]} tasks</small></div>`).join("");$("notices").innerHTML=notes.map(n=>`<article class="item"><strong>${n.title}</strong><small>${n.detail}</small><footer><span class="pill s-${n.type}">${n.type.replace("-"," ")}</span><span>Alert</span></footer></article>`).join("");$("calendar").innerHTML=calendar.map(c=>`<article class="item"><strong>${c.title}</strong><small>${c.date}</small><footer><span class="pill p-low">${c.owner}</span></footer></article>`).join("")}
+    function renderTeam(){ $("team").innerHTML=employees.map(e=>`<article class="team-row"><div class="avatar">${e.name.split(" ").map(n=>n[0]).join("")}</div><div><strong>${e.name}</strong><small>${e.role} - ${e.team}</small><div class="progress"><span style="width:${e.score}%"></span></div></div><div><strong>${e.score}%</strong><small>${e.quality}</small></div></article>`).join("");$("timeline").innerHTML=visibleTasks().slice(0,5).map(t=>`<article class="item"><strong>${t.title}</strong><small>${t.comment}</small><footer><span class="pill s-${slug(t.status)}">${t.status}</span><span>${t.assignee}</span></footer></article>`).join("") }
+    function renderKanban(){const cols=["Pending","In Progress","Completed","Overdue"];$("kanban").innerHTML=cols.map(c=>`<article class="col"><h4>${c}</h4><small>${visibleTasks().filter(t=>t.status===c).length} tasks</small><div class="list" style="margin-top:14px">${visibleTasks().filter(t=>t.status===c).map(t=>`<article class="item"><strong>${t.title}</strong><small>${t.description}</small><footer><span>${t.assignee}</span><span>${t.progress}%</span></footer></article>`).join("")||'<div class="msg note">No tasks in this column.</div>'}</div></article>`).join("")}
+    function renderReports(){const rows=employees.map(e=>{const mine=tasks.filter(t=>t.assignee===e.name);return{name:e.name,role:e.role,team:e.team,done:mine.filter(t=>t.status==="Completed").length,overdue:mine.filter(t=>t.status==="Overdue").length,avg:mine.length?Math.round(mine.reduce((a,b)=>a+b.progress,0)/mine.length):0}});$("reportTable").innerHTML=rows.map(r=>`<div class="report-row"><div><strong>${r.name}</strong><small>${r.role} - ${r.team}</small></div><div>${r.done} done</div><div>${r.overdue} overdue</div><div>${r.avg}% avg progress</div></div>`).join("");$("health").innerHTML=health.map(h=>`<article class="item"><strong>Team Health</strong><small>${h}</small></article>`).join("")}
+    function renderActivity(){ $("feed").innerHTML=activity.map(a=>`<article class="item"><strong>${a.text}</strong><small>${a.time}</small></article>`).join("");$("reminders").innerHTML=visibleTasks().filter(t=>t.status!=="Completed").sort((a,b)=>new Date(a.deadline)-new Date(b.deadline)).map(t=>`<article class="item"><strong>${t.title}</strong><small>${t.assignee} - Due ${fmt(t.deadline)}</small><footer><span class="pill p-${t.priority.toLowerCase()}">${t.priority}</span><span class="pill s-${slug(t.status)}">${t.status}</span></footer></article>`).join("")}
+    function renderAll(){renderSide();renderStats();fillFilters();renderTable();renderMini();renderTeam();renderKanban();renderReports();renderActivity()}
+    function showPage(page){state.page=page;document.querySelectorAll(".page").forEach(p=>p.classList.toggle("hidden",p.dataset.page!==page));document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.section===page))}
+    function logout(){closeModal();state.current=null;state.currentProfile=null;state.page="dashboard";$("appView").classList.add("hidden");$("fab").classList.add("hidden");$("loginView").classList.remove("hidden");$("loginErr").classList.add("hidden");renderLoginHint()}
+    function openModal(id=null){state.editing=id;$("taskErr").classList.add("hidden");$("taskOk").classList.add("hidden");$("taskForm").reset();$("taskPriority").value="Medium";$("taskStatus").value="Pending";$("taskProgress").value=0;if(id){const t=tasks.find(x=>x.id===id);$("modalTitle").textContent="Edit Task";$("taskTitle").value=t.title;$("taskProject").value=t.project;$("taskAssignee").value=t.assignee;$("taskStatus").value=t.status;$("taskPriority").value=t.priority;$("taskDeadline").value=t.deadline;$("taskProgress").value=t.progress;$("taskDescription").value=t.description;$("taskAttachment").value=t.attachment;$("taskComment").value=t.comment}else $("modalTitle").textContent="Create Task";$("modal").classList.remove("hidden")}
+    const closeModal=()=>{$("modal").classList.add("hidden");state.editing=null};
+    function validateTask(){if(!$("taskTitle").value.trim()||!$("taskProject").value.trim()||!$("taskDeadline").value||!$("taskDescription").value.trim())return"Please fill in title, project, deadline, and description.";const p=Number($("taskProgress").value);if(Number.isNaN(p)||p<0||p>100)return"Progress must be between 0 and 100.";return""}
+    function saveTask(e){e.preventDefault();const err=validateTask();if(err){$("taskErr").textContent=err;$("taskErr").classList.remove("hidden");$("taskOk").classList.add("hidden");return}const payload={title:$("taskTitle").value.trim(),project:$("taskProject").value.trim(),assignee:$("taskAssignee").value,team:employees.find(e=>e.name===$("taskAssignee").value)?.team||"General",status:$("taskStatus").value,priority:$("taskPriority").value,deadline:$("taskDeadline").value,progress:Number($("taskProgress").value),description:$("taskDescription").value.trim(),attachment:$("taskAttachment").value.trim()||"No attachment",comment:$("taskComment").value.trim()||"No comment added."};if(state.editing){const i=tasks.findIndex(t=>t.id===state.editing);tasks[i]={...tasks[i],...payload};$("taskOk").textContent="Task updated successfully."}else{tasks.unshift({id:Date.now(),...payload});$("taskOk").textContent="Task created successfully."}$("taskErr").classList.add("hidden");$("taskOk").classList.remove("hidden");renderAll();setTimeout(closeModal,650)}
+    function advance(id){const t=tasks.find(x=>x.id===id),order=["Pending","In Progress","Completed"];if(!t)return;if(t.status==="Overdue")t.status="In Progress";else t.status=order[Math.min(order.indexOf(t.status)+1,2)];t.progress=t.status==="Completed"?100:Math.min(t.progress+15,95);t.comment="Status updated from dashboard controls.";renderAll()}
+    $("roles").addEventListener("click",e=>{const b=e.target.closest("[data-role]");if(!b)return;state.selected=b.dataset.role;document.querySelectorAll("#roles button").forEach(x=>x.classList.toggle("active",x===b));renderLoginHint();$("loginErr").classList.add("hidden")});
+    $("loginForm").addEventListener("submit",e=>{e.preventDefault();const role=users[state.selected],mail=$("email").value.trim().toLowerCase(),pass=$("password").value.trim(),profile=role.profiles.find(p=>p.email===mail);if(!mail||!pass){$("loginErr").textContent="Enter both email and password to continue.";return $("loginErr").classList.remove("hidden")}if(!profile||pass!==sharedPassword){$("loginErr").textContent="Use one of the listed "+role.role.toLowerCase()+" emails with password nava123.";return $("loginErr").classList.remove("hidden")}$("loginErr").classList.add("hidden");state.current=state.selected;state.currentProfile=profile;$("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("fab").classList.remove("hidden");showPage("dashboard");renderAll()});
+    $("fillDemo").addEventListener("click",renderLoginHint);["search","statusFilter","priorityFilter","assigneeFilter","sortBy"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",renderTable));
+    $("taskBody").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b)return;const id=Number(b.dataset.id);if(b.dataset.act==="edit")openModal(id);if(b.dataset.act==="advance")advance(id);if(b.dataset.act==="delete"){const i=tasks.findIndex(t=>t.id===id);if(i>=0)tasks.splice(i,1);renderAll()}});
+    document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.section)));
+    ["createFromTop","createFromSide","fab"].forEach(id=>$(id).addEventListener("click",()=>openModal()));$("closeModal").addEventListener("click",closeModal);$("cancelModal").addEventListener("click",closeModal);$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal()});$("taskForm").addEventListener("submit",saveTask);
+    $("switchRole").addEventListener("click",()=>{const order=["admin","manager","employee"];state.current=order[(order.indexOf(state.current)+1)%3];state.currentProfile=users[state.current].profiles[0];renderAll()});$("showActivity").addEventListener("click",()=>showPage("activity"));$("logoutBtn").addEventListener("click",logout);
+    renderLoginHint();
+  </script>
+</body>
+</html>
